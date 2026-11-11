@@ -11,6 +11,13 @@
 > 公開 repo **無法阻止別人按「New Pull Request」**；能控制的是「只有團隊能 merge」。
 > 外部 PR 請直接關閉，並回覆請對方 fork 或投稿 C。
 
+## 零、立即處理：清除誤推送 commit（最高優先）
+
+1. 目前 `takan003/campus-toolkit` 是 **public**，且 `a528bff` 仍可透過 GitHub API 讀取。
+1. 清除前先把 repo 暫時設為 **Private**，避免繼續暴露。
+1. 依 [`GitHub_Support_清除誤推送commit.md`](./GitHub_Support_清除誤推送commit.md) 的步驟與英文範本向 GitHub Support 申請。
+1. 確認 API 回 **404** 後，再把 repo 改回 public。
+
 ## 一、A `campus-toolkit`
 
 Settings → Branches → Add branch protection rule（`main`）：
@@ -30,8 +37,11 @@ Settings → Branches → Add branch protection rule（`main`）：
 
 - [ ] Settings → General → Pull Requests：保持開啟（團隊需要 PR 審核）
 - [ ] Settings → Actions → General → Workflow permissions：Read repository contents
+- [ ] Settings → Actions → General → Fork pull request workflows：Require approval for first-time contributors
 - [ ] Settings → Code security：啟用 Dependabot alerts／security updates
+- [ ] Settings → Code security：啟用 Secret scanning 與 Push protection（公開 repo 建議全開）
 - [ ] Settings → Code security：啟用 Private vulnerability reporting（對應 `SECURITY.md`）
+- [ ] Settings → Tags／Rulesets：保護 `v*`，禁止刪除與強制移動
 - [ ] `.github/pull_request_template.md` 已加入（外部 PR 會看到「請改為 fork」）
 
 ## 二、B `module-sdk`
@@ -42,6 +52,15 @@ Settings → Branches → `main`：
 - [ ] Require status checks：`CI / test`
 - [ ] Restrict who can push：只選信任團隊
 - [ ] Do not allow force pushes／deletions
+
+其他：
+
+- [ ] Settings → Actions → General → Workflow permissions：Read repository contents
+- [ ] Settings → Actions → General → Fork pull request workflows：Require approval for first-time contributors
+- [ ] Settings → Code security：啟用 Dependabot alerts／security updates
+- [ ] Settings → Code security：啟用 Secret scanning 與 Push protection
+- [ ] Settings → Code security：啟用 Private vulnerability reporting
+- [ ] Settings → Tags／Rulesets：保護 `v1.*`
 
 ## 三、C `campus-toolkit-marketplace`
 
@@ -57,8 +76,12 @@ Settings → Branches → `main`：
 其他：
 
 - [ ] Settings → Pages：Source = GitHub Actions（`pages.yml`）
+- [ ] Settings → Actions → General → Workflow permissions：Read repository contents
 - [ ] Settings → Actions → General → Fork pull request workflows：Require approval for first-time contributors
-- [ ] Settings → Code security：啟用 Dependabot alerts／Private vulnerability reporting
+- [ ] Settings → Code security：啟用 Dependabot alerts／security updates
+- [ ] Settings → Code security：啟用 Secret scanning 與 Push protection
+- [ ] Settings → Code security：啟用 Private vulnerability reporting
+- [ ] Settings → Tags／Rulesets：保護 `v*`
 - [ ] 外部 PR 的 `status` 只能是 `experimental`（CI 會擋 `official`／`reviewed`）
 
 ## 四、標籤與版本

@@ -40,6 +40,21 @@ E、F、G 又稱「外掛」、「外掛功能」；維護時流程相同，只�
 
 **契約權威順序**：A 與 E／F／G 的實際可運作為準；B 是衍生工具，B 與 E／F／G 衝突時修改 B，不是修改 E／F／G。
 
+### Commit 內容安全規範（必讀）
+
+下列規則適用於所有專案（A／B／C／E／F／G）的 commit 內容。
+
+<details open>
+<summary>禁止與允許的內容</summary>
+
+1. 嚴禁 commit：`.env*`（`.env.example` 除外）、金鑰、token、密碼、服務帳號 JSON、TOTP 密鑰、備份檔、個資、學生／教職員資料、攻擊 payload、弱點利用步驟、敏感架構診斷或攻擊面分析。
+1. 一般架構、設計、API 契約與流程說明可以 commit，但不得包含可直接用於攻擊的細節或真實個資。
+1. commit 前檢查 `git status` 與 `git diff --cached`；不確定就先問，不要用 `git add -A` 盲加。
+1. 敏感文件放私有 repo、加密或本機，不進公開 repo。
+1. 若誤 commit：先把 repo 設 private，再走 GitHub 敏感資料移除流程；不要只靠 force-push。
+
+</details>
+
 ### 工作指令
 
 **「啟動」指令**，標準配置流程：

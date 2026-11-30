@@ -11,12 +11,12 @@
 > 公開 repo **無法阻止別人按「New Pull Request」**；能控制的是「只有團隊能 merge」。
 > 外部 PR 請直接關閉，並回覆請對方 fork 或投稿 C。
 
-## 零、立即處理：清除誤推送 commit（最高優先）
+## 零、已完成：清除誤推送 commit
 
-1. 目前 `takan003/campus-toolkit` 是 **public**，且 `a528bff` 仍可透過 GitHub API 讀取。
-1. 清除前先把 repo 暫時設為 **Private**，避免繼續暴露。
-1. 依 [`GitHub_Support_清除誤推送commit.md`](./GitHub_Support_清除誤推送commit.md) 的步驟與英文範本向 GitHub Support 申請。
-1. 確認 API 回 **404** 後，再把 repo 改回 public。
+1. ✅ 2026-11-30 GitHub Support 確認 `takan003/campus-toolkit` 的 `a528bff` 已無法以 SHA 開啟（ticket #4986249）。
+1. ✅ `group01-hlgs/campus-toolkit` 已設為 private 或刪除，公開網址回 404。
+1. 注意：不要從含舊歷史的本機副本把該 commit 再 push 回 GitHub。
+1. 歷史步驟與英文範本見 [`GitHub_Support_清除誤推送commit.md`](./GitHub_Support_清除誤推送commit.md)。
 
 ## 一、A `campus-toolkit`
 

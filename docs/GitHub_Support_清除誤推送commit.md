@@ -1,9 +1,21 @@
 # 清除誤推送 commit（GitHub Support）
 
-> 2026-11-11 檢查：`takan003/campus-toolkit` 目前是 **public**，且
-> `a528bff07891b86a94982f935e466c89f31c4aef` 仍可透過 GitHub API 讀取（HTTP 200）。
-> 這個 commit 已不在任何分支或標籤上，但 GitHub 仍保留可用 SHA 直接開啟的快取。
-> 在 GitHub Support 清除前，建議先把 repo 暫時設為 private。
+> **狀態：已完成（2026-11-30）**<br>
+> GitHub Support 已確認 `takan003/campus-toolkit` 的
+> `a528bff07891b86a94982f935e466c89f31c4aef` 無法再透過網頁或 API 以 SHA 開啟
+> （ticket **#4986249**）。<br>
+> 注意：不要從任何含舊歷史的本機副本把該 commit 再 push 回 GitHub。
+
+## 結果
+
+1. GitHub Support 已完成 `takan003/campus-toolkit` 的清理。
+1. 受影響 commit `a528bff07891b86a94982f935e466c89f31c4aef` 已無法以 SHA 開啟。
+1. `group01-hlgs/campus-toolkit` 已設為 private 或刪除，公開網址也回 404。
+1. 本機沒有 branch／tag 指向該 commit；請勿從其他舊副本 push 舊歷史。
+
+---
+
+以下保留當時的處理紀錄，供未來遇到類似情況參考。
 
 ## 處理步驟
 

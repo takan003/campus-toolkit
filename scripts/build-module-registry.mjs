@@ -738,18 +738,29 @@ const PAGE_CONFIG_EXPORTS = [
   "maxDuration",
 ];
 
+/** 檔案開頭是否為 `"use client"` 指示（容許 BOM、空白與前置註解） */
+function hasUseClientDirective(source) {
+  const head = source.replace(/^\uFEFF/, "");
+  return /^(?:\s|\/\/[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/)*["']use client["']/.test(head);
+}
+
 /** 頁面／layout 轉接檔（P0-8）：包上 server-side session／角色／模組閘門 */
 function renderPageAdapter(moduleValue, targetRel, sourcePath, entityName) {
   const source = fs.readFileSync(sourcePath, "utf-8");
-  const configs = PAGE_CONFIG_EXPORTS.filter((name) => exportsName(source, name));
+  const isClientPage = hasUseClientDirective(source);
+  // client component 不能匯出 route segment config；若原檔有，Next.js 會自己在原檔報錯。
+  const configs = isClientPage
+    ? []
+    : PAGE_CONFIG_EXPORTS.filter((name) => exportsName(source, name));
   const baseName = entityName.replace(/\.[^.]+$/, "");
+  const optionsArg = isClientPage ? ", { clientPage: true }" : "";
   const lines = [
     `import Page from "@/modules/${moduleValue}/${targetRel}/${baseName}";`,
     `import { withModulePage } from "@/lib/module-page-runtime";`,
     "",
     `export default withModulePage(${JSON.stringify(moduleValue)}, ${JSON.stringify(
       `/${targetRel}`
-    )}, Page);`,
+    )}, Page${optionsArg});`,
   ];
   if (configs.length > 0) {
     lines.push(

@@ -6,10 +6,10 @@
 |---|---|---|
 | `campus-toolkit`（A） | 封閉維護，只有信任團隊可 merge | 不接受；直接關閉 |
 | `module-sdk`（B） | 封閉維護，只有信任團隊可 merge | 原則上不接受 |
-| `campus-toolkit-marketplace`（C） | PR 審核制，外部可投稿 | 可送 `experimental`，維護者審核後才合併 |
+| `campus-toolkit-marketplace`（C） | 邀請制＋PR 審核，僅受邀作者可投稿 | 受邀作者可送 `experimental`，維護者審核後才合併 |
 
 > 公開 repo **無法阻止別人按「New Pull Request」**；能控制的是「只有團隊能 merge」。
-> 外部 PR 請直接關閉，並回覆請對方 fork 或投稿 C。
+> 外部 PR 請直接關閉。C 採邀請制：未受邀的投稿 PR 一律關閉，並回覆請先開 issue 取得邀請。
 
 ## 零、已完成：清除誤推送 commit
 
@@ -99,14 +99,15 @@ Settings → Branches → `main`：
 2. 回覆：
 
    > 本專案由信任團隊維護，不接受外部 PR。  
-   > 請 fork 本 repo 自行維護，或將模組投稿到 campus-toolkit-marketplace。
+   > 請 fork 本 repo 自行維護。模組市集目前採邀請制，若要投稿請先開 issue 詢問。
 
 ### C
 
-1. 確認 PR 的 `status` 是 `experimental`、CI 通过。
-2. 依 `docs/投稿與審核流程.md` 人審。
-3. 通過才由維護者改成 `reviewed`／`official` 並 merge。
-4. 不通過就維持 `experimental` 或關閉 PR，並留下原因。
+1. 先確認作者是維護者主動邀請的對象；未受邀的 PR 直接關閉。
+2. 確認受邀 PR 的 `status` 是 `experimental`、CI 通過。
+3. 依 `docs/投稿與審核流程.md` 人審。
+4. 通過才由維護者改成 `reviewed`／`official` 並 merge。
+5. 不通過就維持 `experimental` 或關閉 PR，並留下原因。
 
 ## 六、已加入 repo 的項目
 

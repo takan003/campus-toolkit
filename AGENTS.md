@@ -173,11 +173,11 @@ GitHub repo**（P1-10 lock-only）。模組檔案由 build 前 `scripts/material
 1. **主程式 A 採封閉維護**：只有 takan003 與信任團隊可以開 PR／merge；其他人只能 fork 最新版並同步更新。**主程式不接受外部 PR**；外部修改需求請開 issue，或在 fork 自行維護。
 1. **模組作者自己的 repo** 的 PR／審核由作者自行管理，不屬於本專案治理；正式上架走 C，或把模組放進自己 fork 的 `src/modules`。
 1. **E／F／G** 是官方範例模組，由信任團隊維護；仍須走 A／B 的 `module:check`、lint、版本與 changelog 流程。
-1. 第三方模組採**「開放投稿、審核上架」**：任何人都可以在自己的 repo 撰寫，但投稿到 C 後必須通過最低限度安全審核，才可標為「已審核社群」。C 採 PR 審核制：外部 PR 只能送 `experimental`，維護者審核後才改 `reviewed`／`official`。
+1. 第三方模組採**「邀請投稿、審核上架」**：市集目前只接受維護者主動邀請的作者；受邀者可在自己的 repo 撰寫，投稿到 C 後仍須通過最低限度安全審核，才可標為「已審核社群」。C 採邀請制＋PR 審核：受邀 PR 只能送 `experimental`，維護者審核後才改 `reviewed`／`official`；未受邀的 PR 一律關閉。
 1. **兩層信任**：`module.lock.json`（市集）的 `source` 以 `market:` 開頭者屬市集模組，受上述審核與安裝檢查約束；`module.lock.local.json`（本機）的 `link-copy:`／`copy:`／其他 local 來源屬 fork 主人自用模組，**不受市集規範**，主人自行承擔。手動把資料夾放進 `src/modules` 也屬於 local。
 1. 市集狀態固定三種：
    - **官方**：信任團隊維護，可直接使用。
-   - **已審核社群**：外部作者，通過掃描＋人審＋簽章綁定，學校可安裝。
+   - **已審核社群**：受邀作者，通過掃描＋人審＋簽章綁定，學校可安裝。
    - **實驗**：未審核，只供測試，不建議 production 安裝。
 1. **未審核模組不得進入 production（限市集模組）**；若未來要「不審查也能上架」，必須先做 v2 隔離執行，不能直接放寬。local 自用模組不適用此條。
 1. **安裝／卸載模組**需 `modules` 權限；屬性分級已退役，預設全體管理員皆可。高風險環境可用 `MODULE_MARKET_INSTALL_ADMINS`（逗號分隔 uid／email）限縮，未設定時不限制。

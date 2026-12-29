@@ -1202,6 +1202,40 @@ export default function RosterPage() {
                 </p>
               )}
 
+            {BATCH_SAMPLE_FILES.filter(
+              (item) => item.role === batchRole && item.mode === batchMode
+            ).map((item) => (
+              <div
+                key={item.href}
+                className="flex flex-wrap items-center gap-3 rounded-lg border border-themed bg-surface px-3 py-2 mb-3"
+              >
+                <a
+                  href={encodeURI(item.href)}
+                  download
+                  className="btn-theme inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm"
+                >
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                    />
+                  </svg>
+                  下載範例檔：{item.label}
+                </a>
+                <span className="text-xs text-t3">
+                  可另存修改後再上傳（{item.caption}）
+                </span>
+              </div>
+            ))}
+
             <div className="flex flex-wrap items-center gap-3">
               <input
                 ref={batchFileRef}
@@ -1260,21 +1294,6 @@ export default function RosterPage() {
             <ul className="text-xs text-t3 mt-2 list-disc pl-5 space-y-1">
               {batchHint(batchMode, batchRole, batchStrategy).map((item) => (
                 <li key={item}>{item}</li>
-              ))}
-              {BATCH_SAMPLE_FILES.filter(
-                (item) => item.role === batchRole && item.mode === batchMode
-              ).map((item) => (
-                <li key={item.href}>
-                  範例檔下載：
-                  <a
-                    href={encodeURI(item.href)}
-                    download
-                    className="text-t2 underline hover:text-t1"
-                  >
-                    {item.label}
-                  </a>
-                  ，可另存修改後再上傳（{item.caption}）
-                </li>
               ))}
             </ul>
 
